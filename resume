@@ -1,0 +1,45 @@
+# Import necessary modules from ReportLab
+from reportlab.lib import colors # For defining colors (e.g., .darkslategray, .teal)
+from reportlab.lib.pagesizes import letter # Sets the page size to standard letter (8.5x11 in)
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle # Core flowables for content and layout
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle # For managing text styles
+from reportlab.lib.enums import TA_LEFT, TA_RIGHT, TA_JUSTIFY # For text alignment
+
+# --- Document Setup ---
+pdf_filename = "/mnt/data/Resume_Valerie_Cuba.pdf" # Output file path
+doc = SimpleDocTemplate(pdf_filename, pagesize=letter, # Create the document object
+                        rightMargin=0, leftMargin=0, topMargin=0, bottomMargin=0) # Full page margins
+
+# --- Style Definitions ---
+styles = getSampleStyleSheet() # Get default styles
+
+# Custom Styles for different elements
+style_name = ParagraphStyle('Name', parent=styles['Heading1'], fontName='Helvetica-Bold',
+                            fontSize=24, textColor=colors.darkslategray, spaceAfter=5, alignment=TA_LEFT)
+style_title = ParagraphStyle('Title', parent=styles['Normal'], fontName='Helvetica',
+                             fontSize=12, textColor=colors.teal, spaceAfter=15, alignment=TA_LEFT)
+style_contact = ParagraphStyle('Contact', parent=styles['Normal'], fontName='Helvetica',
+                               fontSize=9, textColor=colors.gray, spaceAfter=20, alignment=TA_LEFT)
+style_header_left = ParagraphStyle('HeaderLeft', parent=styles['Heading2'], fontName='Helvetica-Bold',
+                                   fontSize=13, textColor=colors.darkslategray, spaceBefore=10,
+                                   spaceAfter=5, textTransform='uppercase')
+style_body_left = ParagraphStyle('BodyLeft', parent=styles['Normal'], fontName='Helvetica',
+                                 fontSize=10, leading=14, textColor=colors.black,
+                                 alignment=TA_LEFT, spaceAfter=8)
+style_job_header = ParagraphStyle('JobHeader', parent=styles['Normal'], fontName='Helvetica-Bold',
+                                  fontSize=11, textColor=colors.black, spaceBefore=8)
+style_job_meta = ParagraphStyle('JobMeta', parent=styles['Normal'], fontName='Helvetica-Oblique',
+                                fontSize=9, textColor=colors.gray, alignment=TA_RIGHT)
+style_header_right = ParagraphStyle('HeaderRight', parent=styles['Heading2'], fontName='Helvetica-Bold',
+                                    fontSize=13, textColor=colors.white, spaceBefore=15,
+                                    spaceAfter=5, textTransform='uppercase')
+style_body_right = ParagraphStyle('BodyRight', parent=styles['Normal'], fontName='Helvetica',
+                                  fontSize=9.5, leading=13, textColor=colors.whitesmoke,
+                                (1,0), (1,0), 15), # Right col padding
+                                ('RIGHTPADDING', (1,0), (1,0), 15),
+                                ('BACKGROUND', (1,0), (1,0), colors.HexColor("#006666")), # Teal Sidebar
+                                ('BOTTOMPADDING', (0,0), (-1,-1), 0),
+                                ('TOPPADDING', (0,0), (-1,-1), 0),
+                                ])
+
+doc.build([table]) # Build the PDF using the defined table and styles
